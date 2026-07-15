@@ -82,6 +82,9 @@ pub fn language_php() -> TSLanguage {
 pub fn language_python() -> TSLanguage {
   conditional_lang!(tree_sitter_python, "tree-sitter-python")
 }
+pub fn language_r() -> TSLanguage {
+  conditional_lang!(tree_sitter_r, "tree-sitter-r")
+}
 pub fn language_ruby() -> TSLanguage {
   conditional_lang!(tree_sitter_ruby, "tree-sitter-ruby")
 }

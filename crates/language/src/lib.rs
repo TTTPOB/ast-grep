@@ -36,6 +36,7 @@ mod nix;
 mod parsers;
 mod php;
 mod python;
+mod r;
 mod ruby;
 mod rust;
 mod scala;
@@ -45,6 +46,7 @@ mod yaml;
 
 use ast_grep_core::matcher::{Pattern, PatternBuilder, PatternError};
 pub use html::Html;
+pub use r::R;
 
 use ast_grep_core::Node;
 use ast_grep_core::meta_var::MetaVariable;
@@ -277,6 +279,7 @@ pub enum SupportLang {
   Nix,
   Php,
   Python,
+  R,
   Ruby,
   Rust,
   Scala,
@@ -292,8 +295,8 @@ impl SupportLang {
     use SupportLang::*;
     &[
       Bash, C, Cpp, CSharp, Css, Dart, Elixir, Go, Haskell, Hcl, Html, Java, JavaScript, Json,
-      Kotlin, Lua, Markdown, Nix, Php, Python, Ruby, Rust, Scala, Solidity, Swift, Tsx, TypeScript,
-      Yaml,
+      Kotlin, Lua, Markdown, Nix, Php, Python, R, Ruby, Rust, Scala, Solidity, Swift, Tsx,
+      TypeScript, Yaml,
     ]
   }
 
@@ -394,6 +397,7 @@ impl_aliases! {
   Nix => &["nix"],
   Php => &["php"],
   Python => &["py", "python"],
+  R => &["r"],
   Ruby => &["rb", "ruby"],
   Rust => &["rs", "rust"],
   Scala => &["scala"],
@@ -443,6 +447,7 @@ macro_rules! execute_lang_method {
       S::Nix => Nix.$method($($pname,)*),
       S::Php => Php.$method($($pname,)*),
       S::Python => Python.$method($($pname,)*),
+      S::R => R.$method($($pname,)*),
       S::Ruby => Ruby.$method($($pname,)*),
       S::Rust => Rust.$method($($pname,)*),
       S::Scala => Scala.$method($($pname,)*),
@@ -517,6 +522,7 @@ fn extensions(lang: SupportLang) -> &'static [&'static str] {
     Nix => &["nix"],
     Php => &["php"],
     Python => &["py", "py3", "pyi", "bzl", "bazel"],
+    R => &["r", "R"],
     Ruby => &["rb", "rbw", "gemspec"],
     Rust => &["rs"],
     Scala => &["scala", "sc", "sbt"],
@@ -622,6 +628,10 @@ mod test {
     assert_eq!(from_extension(path), Some(SupportLang::Markdown));
     let path = Path::new("README.markdown");
     assert_eq!(from_extension(path), Some(SupportLang::Markdown));
+    let path = Path::new("analysis.r");
+    assert_eq!(from_extension(path), Some(SupportLang::R));
+    let path = Path::new("analysis.R");
+    assert_eq!(from_extension(path), Some(SupportLang::R));
   }
 
   // TODO: add test for file_types

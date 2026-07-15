@@ -5,7 +5,7 @@ use ast_grep_core::matcher::{Pattern, PatternBuilder, PatternError};
 use ast_grep_core::tree_sitter::{LanguageExt, TSLanguage};
 use ast_grep_language::{
   Alias, Bash, C, CSharp, Cpp, Css, Dart, Elixir, Go, Haskell, Html, Java, JavaScript, Json,
-  Kotlin, Lua, Php, Python, Ruby, Rust, Scala, Swift, Tsx, TypeScript, Yaml,
+  Kotlin, Lua, Php, Python, R, Ruby, Rust, Scala, Swift, Tsx, TypeScript, Yaml,
 };
 use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema, schema_for};
 use serde_json::{Value, to_writer_pretty};
@@ -42,6 +42,7 @@ fn generate_lang_schemas() -> Result<()> {
   generate_lang_schema(Lua, "lua")?;
   generate_lang_schema(Php, "php")?;
   generate_lang_schema(Python, "python")?;
+  generate_lang_schema(R, "r")?;
   generate_lang_schema(Ruby, "ruby")?;
   generate_lang_schema(Rust, "rust")?;
   generate_lang_schema(Scala, "scala")?;

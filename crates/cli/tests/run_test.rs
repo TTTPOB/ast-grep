@@ -33,6 +33,27 @@ fn test_simple_specific_lang() -> Result<()> {
 }
 
 #[test]
+fn test_r_language() -> Result<()> {
+  let dir = create_test_files([
+    ("lower.r", "increment <- function(x) x + 1"),
+    ("upper.R", "double <- \\(x) x * 2"),
+  ])?;
+  Command::new(cargo_bin!())
+    .current_dir(dir.path())
+    .args(["-p", "$NAME <- \\($ARG) $BODY"])
+    .assert()
+    .success()
+    .stdout(contains("double <- \\(x) x * 2"));
+  Command::new(cargo_bin!())
+    .current_dir(dir.path())
+    .args(["-p", "$NAME <- function($ARG) $BODY", "-l", "r"])
+    .assert()
+    .success()
+    .stdout(contains("increment <- function(x) x + 1"));
+  Ok(())
+}
+
+#[test]
 fn test_kind_selector() -> Result<()> {
   let dir = create_test_files([("a.js", "test(123)\nconst test = 456")])?;
   Command::new(cargo_bin!())
